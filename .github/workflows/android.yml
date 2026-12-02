@@ -37,7 +37,7 @@ jobs:
           arch: android_arm64_v8a
           modules: qtmultimedia
           setup-python: false
-
+          install-deps: false
       - name: Configure Android build
         run: |
           "$QT_ROOT_DIR/bin/qt-cmake" \
