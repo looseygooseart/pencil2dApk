@@ -35,7 +35,8 @@ jobs:
           host: all_os
           target: android
           arch: android_arm64_v8a
-          modules: qtmultimedia qtsvg qttools
+          modules: qtmultimedia
+          setup-python: false
 
       - name: Configure Android build
         run: |
