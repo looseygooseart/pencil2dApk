@@ -50,6 +50,24 @@ jobs:
 
       - name: Build APK
         run: cmake --build build --target apk --parallel 2
+      - name: Sign APK
+        run: |
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+
+          APK="$(find build -type f -name '*-unsigned.apk' | head -n 1)"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
+            --ks debug.keystore \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            "$APK"
+
+          mv "$APK" "${APK%-unsigned.apk}.apk"
       - name: Verify APK
         run: |
           APK="$(find build -type f -name '*.apk' | head -n 1)"
