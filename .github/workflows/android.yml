@@ -25,7 +25,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android NDK
+      - name: Install Android NDK and build tools
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;26.1.10909125"
 
       - name: Install Qt for Android
@@ -52,7 +52,7 @@ jobs:
       - name: Build APK
         run: cmake --build build --target apk --parallel 2
 
-      - name: Sign APK
+      - name: Align and sign APK
         run: |
           keytool -genkeypair -v \
             -keystore debug.keystore \
@@ -62,9 +62,15 @@ jobs:
             -dname "CN=Android Debug,O=Android,C=US" \
             -keyalg RSA -keysize 2048 -validity 10000
 
-          APK="$(find build -type f -name '*-unsigned.apk' | head -n 1)"
-          test -n "$APK"
-          SIGNED="${APK%-unsigned.apk}.apk"
+          UNSIGNED_APK="$(find build -type f -name '*-unsigned.apk' | head -n 1)"
+          echo "Unsigned APK: $UNSIGNED_APK"
+          test -n "$UNSIGNED_APK"
+
+          mkdir -p dist
+          ALIGNED_APK="dist/pencil2d-aligned.apk"
+          SIGNED_APK="dist/pencil2d.apk"
+
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED_APK"
 
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
             --verbose \
@@ -74,28 +80,23 @@ jobs:
             --ks debug.keystore \
             --ks-pass pass:android \
             --key-pass pass:android \
-            --out "$SIGNED" \
-            "$APK"
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
 
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
-            --verbose --print-certs "$SIGNED"
-
-          rm "$APK"
-          ls -lh "$SIGNED"
+          rm -f "$ALIGNED_APK"
+          ls -lh "$SIGNED_APK"
 
       - name: Verify APK
         run: |
-          APK="$(find build -type f -name '*.apk' | head -n 1)"
-          echo "APK found: $APK"
-          test -n "$APK"
-          ls -lh "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
+          SIGNED_APK="dist/pencil2d.apk"
+          test -f "$SIGNED_APK"
+          ls -lh "$SIGNED_APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$SIGNED_APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$SIGNED_APK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Pencil2D-Android-APK
-          path: build/**/*.apk
+          path: dist/pencil2d.apk
           if-no-files-found: error
-          
