@@ -38,6 +38,7 @@ jobs:
           modules: qtmultimedia
           setup-python: false
           install-deps: false
+
       - name: Configure Android build
         run: |
           "$QT_ROOT_DIR/bin/qt-cmake" \
@@ -50,6 +51,7 @@ jobs:
 
       - name: Build APK
         run: cmake --build build --target apk --parallel 2
+
       - name: Sign APK
         run: |
           keytool -genkeypair -v \
@@ -61,6 +63,7 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000
 
           APK="$(find build -type f -name '*-unsigned.apk' | head -n 1)"
+          test -n "$APK"
           SIGNED="${APK%-unsigned.apk}.apk"
 
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
@@ -76,9 +79,10 @@ jobs:
 
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
             --verbose --print-certs "$SIGNED"
-           rm "$APK"
+
+          rm "$APK"
           ls -lh "$SIGNED"
-          mv "$APK" "${APK%-unsigned.apk}.apk"
+
       - name: Verify APK
         run: |
           APK="$(find build -type f -name '*.apk' | head -n 1)"
@@ -87,9 +91,11 @@ jobs:
           ls -lh "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Pencil2D-Android-APK
           path: build/**/*.apk
           if-no-files-found: error
+          
