@@ -221,7 +221,7 @@ else()
 endif()
 
 # Create executable combining core_lib and app sources
-add_executable(pencil2d
+qt_add_executable(pencil2d
     ${CORE_LIB_HEADERS}
     ${CORE_LIB_SOURCES}
     ${CORE_LIB_RESOURCES}
