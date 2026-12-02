@@ -1,60 +1,54 @@
-[![Build & Tests](https://github.com/pencil2d/pencil/actions/workflows/ci.yml/badge.svg)](https://github.com/pencil2d/pencil/actions/workflows/ci.yml)
+Pencil2D Android
 
-# Pencil2D Animation
+An unofficial Android port of Pencil2D Animation.
 
-**Pencil2D** is a free and open source animation/drawing software for Windows, macOS, Linux, and FreeBSD. It lets you create traditional hand-drawn animation (cartoon) using both bitmap and vector graphics.
+""Android Build" (https://github.com/looseygooseart/pencil2dApk/actions/workflows/android.yml/badge.svg)" (https://github.com/looseygooseart/pencil2dApk/actions/workflows/android.yml)
 
-Pencil2D is a community-driven project developed entirely by volunteers and we are always looking for more helping hands! There are many different ways to contribute, so anyone can help regardless of their background. For more information, please see the [Contributing](#contributing) section below.
+Pencil2D Android brings the original Pencil2D animation software to Android devices. This project ports the actual Pencil2D source code to Android, adapting its build configuration and packaging it as an Android application.
 
-Don’t forget to check out our official website: <https://www.pencil2d.org/>
+The goal is to make traditional 2D animation more accessible on mobile devices while preserving the original Pencil2D experience.
 
-### User Showcase
+About This Port
 
-[![2022 User Showcase](http://img.youtube.com/vi/ma52j9B1kEM/hqdefault.jpg)](https://www.youtube.com/watch?v=ma52j9B1kEM)
+This project is an independent effort to bring Pencil2D to Android.
 
-_User Showcase Reel 2022_
+- Built from the original Pencil2D source code.
+- Adapted and compiled for Android.
+- Packaged as an installable APK.
+- Tested on Android 15 (ARM64).
+- Designed to bring Pencil2D's bitmap and vector animation workflow to mobile devices.
 
-## Download
+Developer: Looseygooseart
 
-Download Pencil2D from the [Official Website][p2d-download] or [Github releases][gh-release].
+Project status: Beta 0.1 — Experimental
 
-[p2d-download]: https://www.pencil2d.org/download/
-[gh-release]: https://github.com/pencil2d/pencil/releases
+Screenshots
 
-### Nightly Builds
+Screenshots of Pencil2D running on Android will be added here.
 
-Nightly builds are bleeding-edge versions of Pencil2D that include the most recent fixes and features. They are not as stable as the official releases, but they are a great way to test the latest features and help us find bugs.
+Download
 
-[Download Nightly Buildls](https://www.pencil2d.org/download/nightly/)
+Android APK builds are available through GitHub Actions.
 
-## Using Pencil2D
+"View Android Builds" (https://github.com/looseygooseart/pencil2dApk/actions)
 
-Pencil2D includes a Quick Reference to help you familiarise yourself with the tools and functions available. You can access it through the main menu: Help > Quick Reference Guide.
+This is experimental software. Some features may not work correctly, and bugs are expected.
 
-We encourage you to visit our [User Manual][user-man] for a quick guide for novice users, then play around with the program – it's fun!
+Project Background
 
-[user-man]: https://www.pencil2d.org/doc/user-manual.html
+Pencil2D is free and open-source animation software originally developed for desktop platforms. It supports traditional hand-drawn animation using bitmap and vector graphics.
 
-After you feel a little more comfortable with the basics, check out these [tutorials][pencil-tutorials] provided by Pencil developers and users. While some of these resources might reference previous versions of Pencil2D, the underlying concepts are still the same.
+This Android port is an independent project and is not an official release of the Pencil2D development team.
 
-[pencil-tutorials]: https://www.pencil2d.org/doc/tutorials.html
+Original project:
 
-If you encounter difficulty or have additional questions, we have a large community of users who are glad to help out. View the [FAQ][p2d-faq] on our website or visit our [discussion forums][p2d-discussion] to post a new question.
+- "Official Pencil2D Website" (https://www.pencil2d.org/)
+- "Original Pencil2D Repository" (https://github.com/pencil2d/pencil)
 
-[p2d-faq]: https://www.pencil2d.org/doc/faq.html
-[p2d-discussion]: https://discuss.pencil2d.org/c/support/5
+Credits
 
-## Contributing
+All original Pencil2D source code, trademarks, and contributions remain credited to their respective owners and contributors.
 
-Interested in contributing to Pencil2D? There are many ways to help. Take a look at our issues and see what you can help out with, check out the developer guide, or help out with making Pencil2D available to more people by contributing to translation.
+This Android port was developed independently by Looseygooseart.
 
-* [Issue Tracker](https://github.com/pencil2d/pencil/issues) - Report bugs or request features.
-* [Developer Guide](https://dev.pencil2d.org/) - Learn how to compile Pencil2D yourself.
-* [Transifex](https://www.transifex.com/pencil2d/) - You can help translate Pencil2D, too.
-* [Documentation contributions](https://www.pencil2d.org/doc/CONTRIBUTING) - Contributing to documentation.
-
-## Source Code
-
-* GitHub: <https://github.com/pencil2d/pencil> (Primary)
-* Bitbucket: <https://bitbucket.org/chchwy/pencil2d> (Mirror)
-* GitLab: <https://gitlab.com/chchwy/pencil2d> (Mirror 2)
+Please refer to the original repository for its licensing information.
