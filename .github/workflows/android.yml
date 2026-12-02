@@ -61,12 +61,23 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000
 
           APK="$(find build -type f -name '*-unsigned.apk' | head -n 1)"
+          SIGNED="${APK%-unsigned.apk}.apk"
+
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
+            --verbose \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
             --ks debug.keystore \
             --ks-pass pass:android \
             --key-pass pass:android \
+            --out "$SIGNED" \
             "$APK"
 
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
+            --verbose --print-certs "$SIGNED"
+
+          ls -lh "$SIGNED"
           mv "$APK" "${APK%-unsigned.apk}.apk"
       - name: Verify APK
         run: |
